@@ -251,6 +251,16 @@ Pinned receipt scoring tested exact bounded cosine results, including ordering, 
 
 Protocols, synthetic traces, rejected variants, and replay instructions: <https://github.com/JuanHuaXu/eventframed/blob/bca5877e8c004f9f55a00a954d137bcac0a31e44/research/goal8-archive-audit-expiry-v1/CHECKPOINT.md>.
 
+### Exact Recall Shortcuts Under Loaded Native Recovery
+
+The candidate combined exact grouping by evidence key with a rank shortcut restricted to the supported built-in path. It was compared with the original path under native archive recovery, with the same 20 ms FIFO audit pacing and no retuning after the initial study. The confirmation used two fresh schedules per rate and build, offered 160 Captures at 40/s per wave, and split Recall offers equally between live and historical requests. All runs recovered the 104 pre-crash receipts and passed persisted packet-journal, cutoff, duplicate, and audit-accounting checks. All resumed waves met the 160/160 Capture deadline.
+
+At 200 Recall/s, the two fresh race-instrumented pairs improved timely Recall from 143 to 400 and from 199 to 438, each out of 800 offers. Returned-packet p99 fell from 187.82 to 153.69 ms and from 187.45 to 148.66 ms, respectively. Timely audit completions fell from 18 to 4 and from 13 to 3. All four ordinary pairs met the absolute serving deadlines, but only three met the full gate; one exceeded the relative packet-p99 limit. No race-instrumented pair met the full gate, and one candidate first Capture acknowledgment took 100.95 ms against the 100 ms limit.
+
+This supports the foreground shortcut as a research component, not a serving baseline change. A follow-up must test audit scheduling under matched load without hiding late or refused requests or weakening restart and receipt checks. These synthetic process-death tests do not establish power-loss durability, production capacity, or downstream agent utility.
+
+Protocol, timing traces, and replay instructions: <https://github.com/JuanHuaXu/eventframed/blob/724712b63f4f412fbf3730d97a17d72c4d985c39/research/goal5-native-confirm-v1/RESULTS.md>.
+
 ### Incremental Packed Retrieval and Source Replay
 
 A separate synthetic in-process HTTP handler study tested rebuilding a packed retrieval index under Recall load. The source applied six ordered mutation batches per block, including edits, deletions, and insertions. Notification coalescing did not discard mutations: each block built two generations, and every successful response matched an exact reference for the generation it pinned. The budgeted hybrid improved timely delivery in every in-memory pair, but a repeat at 12,000 offered Recall/s exceeded the 10% sampled-heap guard in one pair. A lean builder reduced cold allocations by roughly 55% without reliably reducing loaded peak heap. A bounded rebuild wait improved timely delivery in all 16 pairs against immediate lean builds but did not meet its work and heap gates. Sampled Go object heap is not process RSS.
