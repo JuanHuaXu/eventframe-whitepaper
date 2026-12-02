@@ -237,6 +237,20 @@ An instrumented repeat found that queue wait was the largest measured phase for 
 
 Protocol, synthetic traces, scorers, and replay instructions: <https://github.com/JuanHuaXu/eventframed/blob/9c31fb87bdc28aecd93543f84c6a14b1487180e8/research/goal8-archive-handler-profile-v1/CHECKPOINT.md>.
 
+### Loaded Recovery and Audit Freshness Follow-up
+
+Three follow-ups isolated startup verification, live Recall, and audit freshness. They reused the synthetic loaded-handler workload of 160 Captures at 40/s and 400 Recalls at 100/s after process death, with deadlines measured from original offer. An audit was timely if it completed successfully within 25 ms of enqueue. These were separate matched comparisons, not one run that passed all the targets.
+
+**Startup.** Four workers reused receipt-verified availability timestamps. Race-instrumented first ACK was 95.23 and 95.45 ms, compared with 116.49 and 121.66 ms for two workers with a second parse. Only 83 and 88 of 100 live Recalls were timely in the candidate blocks. The startup component passed its target, but serving did not.
+
+**Live Recall.** Scoring pinned active receipts avoids the mutable native reader lock. All Captures and historical Recalls were timely. Across four race pairs, live snapshot conflicts fell from 22 to 1; candidate timely live counts were 100/100, 100/100, 199/200, and 200/200. This was the strongest serving candidate in the series, but one pair in each build missed the predeclared relative audit-yield guard.
+
+**Audit freshness.** The candidate retired audits that had already spent the freshness budget in queue. At 50% live Recall under race instrumentation, timely audits rose from 145 to 173 and from 134 to 162. One lighter race pair failed the packet-p99 guard. No ordinary-build audit expired and no ordinary pair improved timely audit count. FIFO remains the audit comparison baseline.
+
+Pinned receipt scoring tested exact bounded cosine results, including ordering, ties, cutoff equality, and keeping an unpublished write invisible. It does not establish parity for approximate or quantized search. The loaded runs checked the 104-receipt crash frontier and exact replay of acknowledged writes. The stress results do not establish production latency, power-loss durability, or that any additional audit improved downstream predictions. The shipping baseline and the joint Claim 7 target remain unchanged.
+
+Protocols, synthetic traces, rejected variants, and replay instructions: <https://github.com/JuanHuaXu/eventframed/blob/bca5877e8c004f9f55a00a954d137bcac0a31e44/research/goal8-archive-audit-expiry-v1/CHECKPOINT.md>.
+
 ## Repetition Gate: Mechanisms and Retrospective Regression
 
 The repeated-memory implementation at revision `74ccb92` was compared with its parent `aca468a` using the September 2 replay artifacts. The aggregate-only comparison is preserved under `evidence/repetition-gate-v1/`, with a whitelist-based summarizer and checksums of the input aggregate reports. No private text, source identities, event keys, or embeddings are included. This is local in-memory, hash-embedding replay of previously used historical blocks, not a live vector-database or downstream language-model experiment. It does not replace earlier external-store or isolated-agent measurements. The session extractors used the historical August 28 cutoff, not all sessions available on the replay date.
