@@ -2776,7 +2776,7 @@ The seven research directions are work packages, not percentages of mathematical
 | --- | --- | --- | --- |
 | 1. Broader evaluation | Varied synthetic generators, fitting samples, delay/noise, public tasks, and independent readbacks | Robust recovery/non-harm across original broad conditions and untouched tasks | Open |
 | 2. Challenger windows | Retained mixtures pass local screens; native Adaptive is the eligible accuracy reference | Broad stationary protection and recovery with original budgets, not replacement-only wins | Open |
-| 3. Anti-Pigeon evidence | Finite gate coverage and faster splits pass; post-split forecast improvement fails | Useful independently authorized revisions, target-law coverage and downstream gain | Open |
+| 3. Anti-Pigeon evidence | Faster splits and durable lineage booking pass local checks; forecast gain remains limited by authorization timing and independent evidence | Useful independently authorized revisions, target-law coverage and downstream gain | Open |
 | 4. Sample-efficient challengers | Guarded parity contrast improves early scoring at matched receipts; earlier admission does not rescue recovery | Meet early recovery and late retention gates without worsening non-forward loss or cost | Open |
 | 5. Prospective task validation | Fresh public ranking trials show small mean gains but fail recall promotion | Untouched observable agent outcomes, calibration and meaningful task-success gain | Open |
 | 6. Shadow integration | Finite durable feedback/freshness component and bounded lifecycle checks pass | General mixed mutations, recovery, loaded freshness and actual agent integration | Open |
@@ -3034,6 +3034,16 @@ Protocol, synthetic timing rows, scorer, and offline replay: <https://github.com
 *Falsification-driven observation.* On the first sparse-rival full-lease run at matched measured budget, structural selection corrected 9.13 scopes on average versus 7.14 for random and 6.88 for uncertainty. It refuted only 15.88 versus 24.75 and 25.88, respectively. The repeat preserved the tradeoff. The experiment charged preparation and lookup work; no non-null cell met the joint gate. Correction yield and refutation coverage are distinct outcomes. Repeated timing on the same synthetic seeds is not independent confirmation or evidence of downstream agent utility.
 
 No serving or accuracy baseline moved. Pinned protocols, runners, negative results, and archived data: <https://github.com/JuanHuaXu/eventframed/blob/da3c599371b65d3fea074506dfd87f5bdd45066e/research/checkpoint-2026-12-02/README.md>.
+
+#### Research Checkpoint: Anti-Pigeon Evidence Lineage and Booking
+
+*Earlier authorization is not sufficient.* Moving finite receipts to a one-tick delivery schedule increased funded-prefix correct splits by issue 256 from 555 to 876, but no funded alternative cell cleared the 0.001 Brier-gain gate through issue 256 under either schedule. A longer scoring window helped when the changed regime persisted. Expiring the split forecast after 64 ticks cut excess loss after a near reversal, but also reduced the incumbent's mean persistent Brier gain from 0.001045 to 0.000310. Fresh evidence sometimes renewed the split forecast; at 24 pairs per block, the anytime renewal's mean persistent gain after issue 320 was 0.000221 for the incumbent and 0.000193 for funded prefix. These tests separate authority to split from the usefulness and expiry of a split forecast.
+
+*Count evidence roots, not receipts.* With 24 receipts but only three independent synthetic roots, counting eight exact copies per root yielded 13.77% null grants for the tested anytime renewal rule. Root-level averaging yielded none and had no power in that fixture: three roots cannot cross the frozen boundary even with unanimous favorable evidence. This is not a production error-rate estimate. Signed manifests authenticate the asserted lineage and its scope; they do not establish that distinct roots are independent or that the outcome is correct.
+
+*Durable booking is a component result.* A local SQLite WAL ledger with full synchronization preserved root ownership and quota debit in six process-cut cases, including commit followed by lost acknowledgment. In a separate bounded-queue test, ready-only groups of up to eight completed all 384 offers within 2 ms in each ordinary arrival shape; singleton commits met 139/384 in burst and 148/384 under pressure. Under race instrumentation, ready-only groups met 56/384 and 32/384, respectively. Refusals count as deadline misses. The fixed collection timer raised paced p95 from 0.617 to 0.860 ms in the ordinary build, so ready-only grouping remains the lab candidate, not a serving default. The booking test measures neither verifier completion nor Capture/Recall coexistence, and process cuts do not establish power-loss durability.
+
+The whole Anti-Pigeon goal remains open and no baseline moved. Protocols, synthetic artifacts, and replay instructions: <https://github.com/JuanHuaXu/eventframed/blob/c01584112736c8955d75c890905509acaebe347d/research/checkpoint-lineage-booking/README.md>.
 
 ### Repetition Gate: Mechanisms and Retrospective Regression
 
