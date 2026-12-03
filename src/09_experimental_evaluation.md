@@ -309,6 +309,16 @@ This supports tested recovery and ordering behavior, not the usefulness of recov
 
 Protocols, archived data, negative results, and replay instructions: <https://github.com/JuanHuaXu/eventframed/blob/e59a024a63c955cf964bdeb7f236e1209b474ed8/research/checkpoint-packing-audit-2026-12-02/README.md>.
 
+### Research Checkpoint: Limits of Earlier Evidence
+
+*Feature coverage did not rescue challenger recovery.* On 2,048 unique synthetic streams, feature-based scheduling and random stopping each spent 15 attempts per stream and retained the same issue IDs. Feature-based scheduling visited 59.96 of 60 pair-value bins on average in the forward streams, versus 59.08 for random stopping. Its best early Brier gain over the matched pair model was 0.00221, below the 0.003 target; no route met both recovery thresholds in any of the eight forward cells. Pair balance can also hide opposing three-way parity, so it is not a sufficient rule for choosing which evidence to acquire. These are synthetic acquisition attempts, not measured external costs.
+
+*Faster writes alone did not close the audit freshness gap.* In the fresh ordinary replay of 384 offers per lease, 153, 104, and 96 finished within 20 ms for 12, 30, and 60 ms leases, respectively. Holding FIFO ordering and dispositions fixed and removing all elapsed time after policy readiness would raise those counts to 354, 192, and 192. All ordinary foreground offers met 100 ms. The larger counts are counterfactual ceilings under those replay conditions, not measured improvements or guarantees for a different ordering policy.
+
+*A sparse scout budget could not reliably detect a silent shift.* Under independent returns and a midpoint drop from 0.91 to 0.20, exact enumeration gave 0.52% post-shift detection for four periodic scouts and 0% for the rule that advanced the same budget after a nonreturn. Increasing the cap to eight raised periodic detection to 42.26% in that model, at additional cost. This is a power calculation for observation availability, not evidence that a missing response refutes a claim or that the policy beats random and uncertainty sampling on downstream utility.
+
+None of these studies changed the shipping baseline. Reproducible protocols, source, and synthetic evidence: <https://github.com/JuanHuaXu/eventframed/blob/b61913c940a0a96edd5f8ee35734ec394b37520e/research/checkpoint-research-limits-2026-12-02/README.md>.
+
 ## Repetition Gate: Mechanisms and Retrospective Regression
 
 The repeated-memory implementation at revision `74ccb92` was compared with its parent `aca468a` using the September 2 replay artifacts. The aggregate-only comparison is preserved under `evidence/repetition-gate-v1/`, with a whitelist-based summarizer and checksums of the input aggregate reports. No private text, source identities, event keys, or embeddings are included. This is local in-memory, hash-embedding replay of previously used historical blocks, not a live vector-database or downstream language-model experiment. It does not replace earlier external-store or isolated-agent measurements. The session extractors used the historical August 28 cutoff, not all sessions available on the replay date.
