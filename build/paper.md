@@ -3100,6 +3100,16 @@ Archived observations, scoring code, and protocols: <https://github.com/JuanHuaX
 
 Protocols, synthetic evidence, replay code, and the interrupted-run record: <https://github.com/JuanHuaXu/eventframed/blob/ffc3ab3c7dcacaaed9ea9745f5faf3e0e177d4f0/research/checkpoint-serving-recovery-2026-12-03/README.md>. No claim or production gate is established by these component results.
 
+##### Paired Backup Under Repeated Load
+
+An APFS clone reduced the measured application fence to 0.43--0.77 ms and improved Capture and Recall p99 relative to a fenced full copy in all four ordinary profiles. It still passed both 5% relative p99 guards against no backup in none of the four. A short clone fence did not isolate the resource cost of later sealing.
+
+The next candidate used SQLite journal generations and moved both durable authority publications outside the receipt mutex without removing either durable write. In a fresh synthetic replay, each six-second profile offered 40 Captures/s, 100 Recalls/s, 12 historical audits/s, and six paired backups. Both generation variants restored all 24 ordinary pairs on time with checked corpus prefixes and exact acknowledged receipts. Both met every absolute deadline in the four ordinary profiles. The candidate also improved Recall p99 against moving only the final publication in three of four matched profiles. Against the no-backup serving reference, it passed the complete gate, including the 5% relative p99 limits, in both clustered profiles and neither steady profile (2/4 overall). The final-only and single-sidecar timer variants passed 1/4 and 0/4, respectively.
+
+The explicit successor wait was traced in only two of 2,400 ordinary candidate Recalls and was absent from each profile's six slowest Recalls. Steady profiles exhibited long SQLite execution spans (15.13 and 21.57 ms), not isolated storage-flush measurements. Clustered tails showed both worker queuing and corpus-fence waits; those spans do not identify an independent causal cost. The clustered race replay reported no data race and restored all six pairs per backup arm, but missed serving deadlines even without backup. None of these in-process results establishes sustained OpenClaw performance, host power-loss durability, or production readiness. Keep the candidate for further profiling; the serving baseline and release defaults are unchanged.
+
+[Synthetic replay, protocols, and results](https://github.com/JuanHuaXu/eventframed/blob/9cf3fa5582c8a3e5cb489966d7beab724804d6ba/research/checkpoint-paired-backup-confirmation/README.md).
+
 ### Repetition Gate: Mechanisms and Retrospective Regression
 
 The repeated-memory implementation at revision `74ccb92` was compared with its parent `aca468a` using the September 2 replay artifacts. The aggregate-only comparison is preserved under `evidence/repetition-gate-v1/`, with a whitelist-based summarizer and checksums of the input aggregate reports. No private text, source identities, event keys, or embeddings are included. This is local in-memory, hash-embedding replay of previously used historical blocks, not a live vector-database or downstream language-model experiment. It does not replace earlier external-store or isolated-agent measurements. The session extractors used the historical August 28 cutoff, not all sessions available on the replay date.
